@@ -1,0 +1,228 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A fresh fruit juice product offered by ItunusFruitJuice.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Display name of the juice product."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 400,
+          "description": "Short appetizing description of ingredients and flavor profile."
+        },
+        "price": {
+          "type": "number",
+          "description": "Unit price in Nigerian Naira."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Product image URL from Firebase Storage or bundled asset path."
+        },
+        "illustrationKey": {
+          "type": "string",
+          "enum": ["orange", "mango", "watermelon", "pineapple", "strawberry", "apple", "mixed", "passion", "lemon", "tropical"],
+          "description": "Fallback botanical fruit illustration key when no uploaded image URL is set."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Classic", "Tropical", "Berry & Crisp", "Signature Blend"],
+          "description": "Storefront catalog category."
+        },
+        "sizeLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "Bottle volume label such as 500ml Bottle."
+        },
+        "available": {
+          "type": "boolean",
+          "description": "Whether the product is currently available for ordering."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the product appears in the featured homepage showcase."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Display ordering index in catalog."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["name", "description", "price", "imageUrl", "category", "sizeLabel", "available", "featured", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer Cash on Delivery order persisted before launching WhatsApp.",
+      "type": "object",
+      "properties": {
+        "orderRef": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9\\-]+$",
+          "description": "Human-readable order reference code."
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Customer full name."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 25,
+          "pattern": "^[0-9+\\-\\s()]+$",
+          "description": "Customer reachable phone number."
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300,
+          "description": "Full delivery street address and landmark."
+        },
+        "deliveryInstructions": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional customer delivery notes."
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list (1-30) of ordered juice line items."
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Subtotal before delivery fee in Nigerian Naira."
+        },
+        "deliveryFee": {
+          "type": "number",
+          "description": "Delivery fee applied in Nigerian Naira."
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Grand total payable on delivery in Nigerian Naira."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["Cash on Delivery"],
+          "description": "Payment method; strictly Cash on Delivery."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Confirmed", "Preparing", "Out for Delivery", "Delivered"],
+          "description": "Current fulfillment status managed by the administrator."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["orderRef", "customerName", "phoneNumber", "deliveryAddress", "deliveryInstructions", "items", "subtotal", "deliveryFee", "totalAmount", "paymentMethod", "status", "createdAt", "updatedAt"]
+    },
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Public storefront contact and delivery configuration editable by administrators.",
+      "type": "object",
+      "properties": {
+        "businessName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "maxLength": 25,
+          "pattern": "^[0-9+\\-\\s()]*$"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "businessLocation": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "openingHours": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "deliveryInfo": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "deliveryFee": {
+          "type": "number"
+        },
+        "freeDeliveryThreshold": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["businessName", "whatsappNumber", "phoneNumber", "businessLocation", "openingHours", "deliveryInfo", "deliveryFee", "freeDeliveryThreshold", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator role marker document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "Product" },
+      "description": "Fresh fruit juice product catalog readable by everyone and writable only by administrators."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "Order" },
+      "description": "Customer Cash on Delivery orders creatable publicly with strict schema checks; readable/updatable/deletable strictly by administrators."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "BusinessSettings" },
+      "description": "Storefront configuration document (id: business). Public get; admin list/write."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "AdminUser" },
+      "description": "Administrator allowlist keyed by Firebase Auth UID."
+    }
+  }
+}
